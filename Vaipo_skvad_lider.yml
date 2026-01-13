@@ -1,0 +1,101 @@
+﻿# Сквад лидер
+- type: job
+  parent: CMJobBase
+  id: RMCVaipoSkvadLider
+  name: rmc-job-name-pmc-gunner
+  description: rmc-ghost-role-information-pmc-description
+  playTimeTracker: None
+  ranks:
+    RMCRankWeYaSupportSpecialist: []
+  startingGear: RMCJobVaipoSkvadLider
+  icon: RMCJobIconVaipoSkvadLider
+  joinNotifyCrew: false
+  accessGroups:
+  - Colony
+  - RMCWeYa
+  spawnMenuRoleName: WEYA PMC Support Gunner
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: NpcFactionMember
+      factions:
+      - WeYa
+    - type: Skills
+      skills:
+        RMCSkillCqc: 1
+        RMCSkillFirearms: 2
+        RMCSkillPolice: 2
+        RMCSkillFireman: 2
+        RMCSkillConstruction: 2
+        RMCSkillEngineer: 2
+        RMCSkillSmartGun: 1
+        RMCSkillEndurance: 3
+        RMCSkillJtac: 1
+    - type: SquadArmorWearer
+    - type: JobPrefix
+      prefix: rmc-job-prefix-pmc-gunner
+  hidden: true
+
+- type: entity
+  id: RMCRandomHumanoidVaipoSkvadLider
+  name: weya pmc ghost role gunner
+  suffix: Spawner, Player
+  components:
+  - type: Sprite
+    sprite: _RMC14/Markers/landmarks.rsi
+    state: pmc_spawn
+  - type: RandomHumanoidSpawner
+    settings: RMCVaipoSkvadLider
+
+- type: randomHumanoidSettings
+  parent: EventHumanoid
+  id: RMCVaipoSkvadLider
+  components:
+  - type: GhostRole
+    name: rmc-ghost-name-pmc-gunner
+    description: rmc-ghost-role-information-pmc-description
+    rules: rmc-ghost-role-information-pmc-rules
+    reregister: false
+    job: RMCVaipoSkvadLider
+    raffle:
+      settings: short
+    requirements:
+    - !type:RoleTimeRequirement
+      role: CMJobSmartGunOperator
+      time: 18000 # 5 Hours
+  - type: GhostRoleApplySpecial
+    squad: SquadPMC
+
+- type: startingGear
+  id: RMCJobVaipoSkvadLider
+  equipment:
+    id: RMCIDCardPMC
+    ears: RMCHeadsetDistressPMC
+    jumpsuit: RMCJumpsuitVeteranVaipoSkvadLider
+    outerClothing: CMArmorM4PMCSmartGunHarness
+    gloves: RMCHandsVeteranPMC
+    head: ArmorHelmetVaipoSkvadLider
+    shoes: RMCBootsPMCFilled
+    mask: RMCMaskBalaclava # TODO RMC14: M8 pattern armored balaclava (leader)
+    suitstorage: RMCSmartGunWhiteOutfixed
+    pocket1: RMCPouchFirstAidPMCFill
+    pocket2: RMCPouchDrumPMCFill
+    belt: RMCBeltSmartGunOperatorPistolPMCFilled
+    eyes: RMCGlassesSmartGunSight
+  storage:
+    outerClothing:
+    - CMMagazinePistolMK80
+    - CMMagazinePistolMK80
+    head:
+    - CMGauze10
+    - CMGauze10
+
+- type: playTimeTracker
+  id: None
+
+- type: jobIcon
+  parent: CMJobIconBase
+  id: RMCJobIconVaipoSkvadLider
+  icon:
+    sprite: _RMC14/Interface/cm_job_icons.rsi
+    state: pmc_sg

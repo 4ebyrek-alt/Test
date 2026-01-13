@@ -1,0 +1,158 @@
+﻿- type: entity
+  parent: RMCSmartGun
+  id: RMCSmartGunWhiteOutfixed
+  name: умная пушка M56B
+  description: Настоящее огнестрельное оружие в системе Smart Gun System, состоящей из 4 частей. Если у вас есть это оружие, вы собираетесь причинить серьезную боль любому, кто окажется на вашем пути. Вы можете отключить ограничения на стрельбу с помощью специального действия.
+  components:
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: RMCMagazineSmartGunirradiated
+        insertSound: /Audio/_RMC14/Weapons/Guns/Reload/gun_sg_reload.ogg
+        ejectSound: /Audio/_RMC14/Weapons/Guns/Reload/gun_sg_unload.ogg
+        priority: 2
+        whitelist:
+          tags:
+          - RMCMagazineSmartGunirradiated
+          - RMCMagazineSmartGun #For some reason when this is removed mags literally becomes unusable :confused:
+      cell_slot:
+        name: power-cell-slot-component-slot-name-default
+        startingItem: RMCPowerCellSmartgun
+        whitelist:
+          components:
+          - SmartGunBattery
+  - type: GunToggleableAmmo
+    settings:
+    - damage:
+        types:
+          Piercing: 40
+      armorPiercing: 0
+      name: rmc-toggleable-ammo-highly-precise
+      icon:
+        sprite: _RMC14/Actions/marine_smart_gun_actions.rsi
+        state: ammo_swap_normal
+    - damage:
+        types:
+          Piercing: 30
+      armorPiercing: 35
+      name: rmc-toggleable-ammo-armor-shredding
+      icon:
+        sprite: _RMC14/Actions/marine_smart_gun_actions.rsi
+        state: ammo_swap_ap
+  - type: ItemCamouflage
+    camouflageVariations: {}
+    colors: {}
+
+# Gunner
+- type: job
+  parent: CMJobBase
+  id: RMCPMCGunner
+  name: rmc-job-name-pmc-gunner
+  description: rmc-ghost-role-information-pmc-description
+  playTimeTracker: RMCJobPMCGunner
+  ranks:
+    RMCRankWeYaSupportSpecialist: []
+  startingGear: RMCJobPMCGunner
+  icon: RMCJobIconPMCGunner
+  joinNotifyCrew: false
+  accessGroups:
+  - Colony
+  - RMCWeYa
+  spawnMenuRoleName: WEYA PMC Support Gunner
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: NpcFactionMember
+      factions:
+      - WeYa
+    - type: Skills
+      skills:
+        RMCSkillCqc: 1
+        RMCSkillFirearms: 2
+        RMCSkillPolice: 2
+        RMCSkillFireman: 2
+        RMCSkillConstruction: 2
+        RMCSkillEngineer: 2
+        RMCSkillSmartGun: 1
+        RMCSkillEndurance: 3
+        RMCSkillJtac: 1
+    - type: SquadArmorWearer
+    - type: JobPrefix
+      prefix: rmc-job-prefix-pmc-gunner
+  hidden: true
+
+- type: entity
+  id: RMCRandomHumanoidPMCGunner
+  name: weya pmc ghost role gunner
+  suffix: Spawner, Player
+  components:
+  - type: Sprite
+    sprite: _RMC14/Markers/landmarks.rsi
+    state: pmc_spawn
+  - type: RandomHumanoidSpawner
+    settings: RMCPMCGunner
+
+- type: entity
+  parent: CMSpawnPointJobBase
+  id: RMCSpawnPointPMCGunner
+  name: weya pmc gunner spawn point
+  components:
+  - type: SpawnPoint
+    job_id: RMCPMCGunner
+  - type: Sprite
+    sprite: _RMC14/Markers/landmarks.rsi
+    state: pmc_spawn
+
+- type: randomHumanoidSettings
+  parent: EventHumanoid
+  id: RMCPMCGunner
+  components:
+  - type: GhostRole
+    name: rmc-ghost-name-pmc-gunner
+    description: rmc-ghost-role-information-pmc-description
+    rules: rmc-ghost-role-information-pmc-rules
+    reregister: false
+    job: RMCPMCGunner
+    raffle:
+      settings: short
+    requirements:
+    - !type:RoleTimeRequirement
+      role: CMJobSmartGunOperator
+      time: 18000 # 5 Hours
+  - type: GhostRoleApplySpecial
+    squad: SquadPMC
+
+- type: startingGear
+  id: RMCJobPMCGunner
+  equipment:
+    id: RMCIDCardPMC
+    ears: RMCHeadsetDistressPMC
+    jumpsuit: RMCJumpsuitVeteranPMCGunner
+    outerClothing: CMArmorM4PMCSmartGunHarness
+    gloves: RMCHandsVeteranPMC
+    head: ArmorHelmetPMCGunner
+    shoes: RMCBootsPMCFilled
+    mask: RMCMaskBalaclava # TODO RMC14: M8 pattern armored balaclava (leader)
+    suitstorage: RMCSmartGunWhiteOutfixed
+    pocket1: RMCPouchFirstAidPMCFill
+    pocket2: RMCPouchDrumPMCFill
+    belt: RMCBeltSmartGunOperatorPistolPMCFilled
+    eyes: RMCGlassesSmartGunSight
+  storage:
+    outerClothing:
+    - CMMagazinePistolMK80
+    - CMMagazinePistolMK80
+    head:
+    - CMGauze10
+    - CMGauze10
+
+- type: playTimeTracker
+  id: RMCJobPMCGunner
+
+- type: jobIcon
+  parent: CMJobIconBase
+  id: RMCJobIconPMCGunner
+  icon:
+    sprite: _RMC14/Interface/cm_job_icons.rsi
+    state: pmc_sg
